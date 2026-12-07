@@ -17,10 +17,16 @@ export const BOOK = {
         related: ["2-2", "1-3", "6-1"] },
       { id: "1-3", file: "1-3-triggers.html", title: "Triggers", min: 2,
         teaser: "Colds, allergens, smoke, exercise, some medicines, and attacks with no trigger at all.",
-        related: ["1-2", "5-4"] },
+        related: ["1-2", "1-5", "5-4"] },
       { id: "1-4", file: "1-4-types.html", title: "Different types of asthma", min: 2,
         teaser: "\"Asthma\" is an umbrella term. The type you have can change which treatment works.",
         related: ["2-3", "1-1"] },
+      // INFO: edit claude 2026-12-07 ~19:50: new page 1-5
+      { id: "1-5", file: "1-5-smoke-air.html", title: "Smoke, firecrackers and polluted air", min: 3, related: ["1-6", "1-3", "7-4"],
+        teaser: "Diwali, incense and bad-air days: the research, WHO's PM2.5 levels, and what to do at each." },
+      // INFO: edit claude 2026-12-07 ~21:45: new page 1-6
+      { id: "1-6", file: "1-6-air-numbers.html", title: "Air pollution: the numbers", min: 4, related: ["1-5", "1-3"],
+        teaser: "Six pollutants with WHO limits, how fast attacks follow (same day to 2 days), and what \"relative risk\" means." }, /* INFO: edit claude 2026-12-07 ~20:45 */
     ]},
     { n: 2, title: "Is it asthma? Getting diagnosed", pages: [
       { id: "2-1", file: "2-1-symptoms.html", title: "Symptoms that suggest asthma", min: 3,
@@ -68,6 +74,8 @@ export const BOOK = {
       { id: "7-1", title: "Traditional and religious remedies", file: "7-1-traditional.html", min: 3, related: ["7-2", "3-2"], teaser: "Fish therapy, \"cure\" powders with hidden steroids, food rules: what the evidence says, and the risks." },
       { id: "7-2", title: "Myths about inhalers and steroids", file: "7-2-inhaler-myths.html", min: 3, related: ["3-1", "3-2", "7-3"], teaser: "Addictive? Last resort? Body-builder steroids? Why these beliefs are wrong, and what they cost." },
       { id: "7-3", title: "Modern \"miracle cures\"", file: "7-3-pseudoscience.html", min: 3, related: ["5-3", "7-1"], teaser: "Homeopathy, salt caves, \"cure in 21 days\": the evidence, and the warning signs of a false cure." },
+      // INFO: edit claude 2026-12-07 ~19:50: new page 7-4
+      { id: "7-4", title: "Home remedies: camphor, turmeric, pranayama, dhoop", file: "7-4-home-remedies.html", min: 3, related: ["1-5", "5-3", "7-1"], teaser: "Harmless, unproven, or harmful? Four common home remedies checked." }, /* INFO: edit claude 2026-12-07 ~20:45 */
     ]},
     // INFO: end edit, claude, 2026-12-07 ~18:55
   ],
