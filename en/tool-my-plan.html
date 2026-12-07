@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- INFO: created by claude, 2026-12-07 ~18:10 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where am I? What next? (plan) · Asthma, step by step</title><link rel="stylesheet" href="../css/style.css"><script src="../js/theme.js"></script></head>
+<body data-page="tool:my-plan">
+<div class="emergency"><div class="bar-inner">⚠ Severe breathing trouble right now? <a href="6-1-emergency.html">What to do →</a></div></div>
+<div class="topbar"><div class="bar-inner"><nav id="crumbs"><a href="index.html">Contents</a> › <a href="toolbox.html">Toolbox</a></nav><span class="lang"></span></div></div>
+<main>
+<h1>Where am I? What next? (plan)</h1>
+<p class="key"><strong>What this is</strong>Answer six questions. You'll get an ordered list of next steps to print and tick off. It prepares you for a doctor's visit; it doesn't replace one.</p>
+
+<section class="sheet">
+<h2 class="printonly">Where am I? What next? (plan)</h2>
+<fieldset class="ticks"><legend>1. Right now, do you have any emergency sign (can't speak in sentences, drowsy, reliever not helping)?</legend>
+<label class="tick"><input type="radio" name="q1" value="yes"> Yes</label>
+<label class="tick"><input type="radio" name="q1" value="no"> No</label>
+</fieldset>
+<fieldset class="ticks"><legend>2. Has a doctor told you that you have asthma?</legend>
+<label class="tick"><input type="radio" name="q2" value="no"> No</label>
+<label class="tick"><input type="radio" name="q2" value="unsure"> Yes, but I don't know if a breathing test confirmed it</label>
+<label class="tick"><input type="radio" name="q2" value="tested"> Yes, confirmed with a breathing test</label>
+</fieldset>
+<fieldset class="ticks"><legend>3. Which asthma medicine do you use now?</legend>
+<label class="tick"><input type="radio" name="q3" value="none"> None</label>
+<label class="tick"><input type="radio" name="q3" value="reliever"> Only a reliever (e.g. a blue salbutamol inhaler)</label>
+<label class="tick"><input type="radio" name="q3" value="preventer"> A preventer or a combination inhaler (with a steroid)</label>
+</fieldset>
+<fieldset class="ticks"><legend>4. Do you have a peak-flow meter?</legend>
+<label class="tick"><input type="radio" name="q4" value="yes"> Yes</label>
+<label class="tick"><input type="radio" name="q4" value="no"> No</label>
+</fieldset>
+<fieldset class="ticks"><legend>5. In the past 12 months, did you need steroid tablets, an emergency visit or a hospital stay for asthma?</legend>
+<label class="tick"><input type="radio" name="q5" value="yes"> Yes</label>
+<label class="tick"><input type="radio" name="q5" value="no"> No</label>
+</fieldset>
+<fieldset class="ticks"><legend>6. In the past 4 weeks, symptoms more than twice a week, or waking at night?</legend>
+<label class="tick"><input type="radio" name="q6" value="yes"> Yes</label>
+<label class="tick"><input type="radio" name="q6" value="no"> No</label>
+</fieldset>
+<p id="plan-wait">Answer all six questions to see your plan.</p>
+<div id="plan" class="result" hidden>
+<p data-if="q1=yes" class="err"><strong>Emergency first: call your emergency number now.</strong> <a href="6-1-emergency.html">What to do →</a> Everything else can wait.</p>
+<ol data-if="q1=no">
+  <li data-if="q1=no">Keep the <a href="tool-see-doctor.html">when-to-see-a-doctor checklist</a> handy. ☐</li>
+  <li data-if="q4=no q2!=tested">Get a peak-flow meter (on prescription, or from a pharmacy). ☐</li>
+  <li data-if="q2!=tested">Keep a <a href="tool-pef-diary.html">2-week peak-flow diary</a>, morning and evening. ☐</li>
+  <li data-if="q2!=tested q3=reliever|preventer">If you have a fast reliever, do a <a href="tool-bd-response.html">before/after check</a> on a day with symptoms. ☐</li>
+  <li data-if="q3=reliever|preventer">Check <a href="tool-med-check.html">what's in your inhalers</a>, and fill in <a href="tool-med-sheet.html">your medicines sheet</a>. ☐</li>
+  <li data-if="q5=yes">Fill in the <a href="tool-attack-log.html">attack log</a> for the past year. ☐</li>
+  <li data-if="q5=yes">Book a doctor's visit <strong>soon</strong>: an attack in the past year raises the risk of another. ☐</li>
+  <li data-if="q5=no q6=yes">Book a doctor's visit <strong>soon</strong>: your asthma doesn't sound well controlled. ☐</li>
+  <li data-if="q5=no q6=no q3=reliever">Book a doctor's visit <strong>soon</strong>: reliever-only treatment is no longer recommended. ☐</li>
+  <li data-if="q5=no q6=no q3!=reliever">Book a routine doctor's visit. ☐</li>
+  <li data-if="q2!=tested">At the visit, ask for <strong>spirometry with a reliever test</strong> (and possibly FeNO). ☐</li>
+  <li data-if="q3=reliever">Ask about a preventer, or a reliever that contains a steroid (<a href="3-2-reliever-only.html">why</a>). ☐</li>
+  <li data-if="q1=no">Ask for a <strong>written asthma action plan</strong>, and ask to have your inhaler technique checked. ☐</li>
+  <li data-if="q1=no">Take the <a href="tool-visit-prep.html">visit prep sheet</a> with you. ☐</li>
+</ol>
+<p data-if="q1=no" class="safety">Don't stop or change your medicines on your own before the visit.</p>
+</div>
+<p class="printonly sheetnote">Printed from "Asthma, step by step". For adults and adolescents 12+. A record for your doctor, not a diagnosis.</p>
+</section>
+
+<p class="noprint"><button type="button" onclick="window.print()">Print this sheet</button> Prints only the sheet. Nothing is saved; closing this page clears it.</p>
+<p class="more">Background: <a href="2-5-doctor-visit.html">Preparing for your doctor's visit →</a></p>
+
+<nav id="next"><a class="choice" href="toolbox.html">Back to the Toolbox</a></nav>
+</main>
+<script type="module" src="../js/book.js"></script>
+<script type="module" src="../js/tool-misc.js"></script>
+</body></html>

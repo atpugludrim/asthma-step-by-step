@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- INFO: created by claude, 2026-12-07. Root redirects to the book in the reader's language. -->
+<!-- INFO: edit claude 2026-12-07 ~17:10 (v2): language choice. Order: (1) a language the reader picked earlier
+     (stored as "lang" in this browser); (2) Hindi if the device's time zone is India (Asia/Kolkata) or the
+     browser lists Hindi; (3) otherwise English. No data leaves the browser; the site has no server-side code. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asthma, step by step · अस्थमा, क़दम-दर-क़दम</title>
+<script>
+  (function () {
+    var lang = null;
+    try { lang = localStorage.getItem("lang"); } catch (e) {}
+    if (lang !== "en" && lang !== "hi") {
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var langs = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
+      lang = (tz === "Asia/Kolkata" || tz === "Asia/Calcutta" || /(^|,)hi\b/.test(langs)) ? "hi" : "en";
+    }
+    location.replace(lang + "/index.html");
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=en/index.html"></noscript>
+</head>
+<body><p><a href="en/index.html">Asthma, step by step (English)</a> · <a href="hi/index.html" lang="hi">अस्थमा, क़दम-दर-क़दम (हिंदी)</a></p></body></html>

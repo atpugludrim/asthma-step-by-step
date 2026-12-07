@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- INFO: created by claude, 2026-12-07 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peak-flow diary · Asthma, step by step</title><link rel="stylesheet" href="../css/style.css"><script src="../js/theme.js"></script></head>
+<body data-page="tool:pef-diary">
+<div class="emergency"><div class="bar-inner">⚠ Severe breathing trouble right now? <a href="6-1-emergency.html">What to do →</a></div></div>
+<div class="topbar"><div class="bar-inner"><nav id="crumbs"><a href="index.html">Contents</a> › <a href="toolbox.html">Toolbox</a></nav><span class="lang"></span></div></div>
+<main>
+<h1>Peak-flow diary (2 weeks)</h1>
+
+<p class="key"><strong>What this is</strong>A sheet for 14 days of morning and evening peak-flow readings. Print it blank to fill in by hand, or type your numbers in to get your average daily variability.</p>
+
+<details class="noprint-hint"><summary>How to fill it in</summary>
+<ul>
+  <li>Each time: blow 3 times and write only the <strong>highest</strong> number (L/min).</li>
+  <li>Morning and evening, same meter every time.</li>
+  <li>Tick "symptoms" if you had any that day; write how many reliever puffs you took.</li>
+  <!-- INFO: edit claude 2026-12-07 ~16:40 --><li>By hand: first the <em>mean</em> = (morning + evening) ÷ 2, then the "variability" column = |morning − evening| ÷ mean × 100.</li>
+</ul></details>
+
+<!-- INFO: start edit, claude, 2026-12-07 ~13:45 — only <section class="sheet"> is printed -->
+<section class="sheet">
+<h2 class="printonly">Peak-flow diary (2 weeks)</h2>
+<p class="printonly sheetnote">Each time: blow 3 times, write the highest (L/min). Morning and evening, same meter. Mean = (morning + evening) ÷ 2; variability = |morning − evening| ÷ mean × 100. Bring this sheet to your doctor.</p>
+<p class="meta">Name: ______________________ &nbsp; Meter: ______________ &nbsp; Start date: __________</p>
+
+<div class="tablewrap">
+<table id="diary">
+<thead><tr><th>Day</th><th>Date</th><th>Morning<br>best of 3</th><th>Evening<br>best of 3</th><th>Symp&shy;toms?</th><th>Reliever puffs</th><th>Notes</th><th>Varia&shy;bility</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="result" id="result" aria-live="polite"><p>Type morning and evening numbers to see your result here.</p></div>
+<p class="printonly sheetnote">Evidence for your doctor, not a diagnosis. Source: GINA 2026 (adults: average &gt; 10%). Printed from "Asthma, step by step".</p>
+</section>
+<!-- INFO: end edit, claude, 2026-12-07 ~13:45 -->
+
+<p class="safety">This calculation is evidence for your doctor, not a diagnosis. Peak flow is less reliable than spirometry. A normal result does not rule asthma out, and a high result needs a doctor to interpret it.</p>
+
+<p class="noprint"><button type="button" onclick="window.print()">Print this sheet</button> Prints only the diary sheet: blank if you haven't typed anything, filled in if you have. Nothing is saved; closing this page clears it.</p>
+
+<details><summary>Medical detail</summary>
+<p>GINA (adults): average daily diurnal PEF variability &gt;10% over 1–2 weeks supports variable airflow limitation. The UK BTS/NICE/SIGN guideline and ERS use ≥20% (a different formula: amplitude as a percentage of the mean). Children 6–11 use a different threshold and are not covered here.</p>
+</details>
+<details class="src"><summary>Sources</summary><ul>
+  <li><a href="https://ginasthma.org/2026-gina-summary-guide/">GINA 2026 Summary Guide</a>: Table 1, note c <span class="badge">international guideline</span></li>
+</ul></details>
+
+<nav id="next"><a class="choice" href="toolbox.html">Back to the Toolbox</a></nav>
+</main>
+<script type="module" src="../js/book.js"></script>
+<script type="module" src="../js/tool-pef-diary.js"></script>
+</body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- INFO: created by claude, 2026-12-07 ~18:10 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which treatment step am I on? · Asthma, step by step</title><link rel="stylesheet" href="../css/style.css"><script src="../js/theme.js"></script></head>
+<body data-page="tool:which-step">
+<div class="emergency"><div class="bar-inner">⚠ Severe breathing trouble right now? <a href="6-1-emergency.html">What to do →</a></div></div>
+<div class="topbar"><div class="bar-inner"><nav id="crumbs"><a href="index.html">Contents</a> › <a href="toolbox.html">Toolbox</a></nav><span class="lang"></span></div></div>
+<main>
+<h1>Which treatment step am I on?</h1>
+<p class="key"><strong>What this is</strong>Describe your prescription; see which GINA step it matches and whether your daily steroid dose counts as low, medium or high. It describes your treatment, not how bad your asthma is.</p>
+
+<section class="sheet">
+<h2 class="printonly">Which treatment step am I on?</h2>
+<fieldset class="ticks"><legend>How is your asthma treated?</legend>
+<label class="tick"><input type="radio" name="track" value="a"> One inhaler with a steroid + <strong>formoterol</strong>, used for relief (and maybe daily)</label>
+<label class="tick"><input type="radio" name="track" value="b"> A daily steroid inhaler, plus a separate reliever</label>
+<label class="tick"><input type="radio" name="track" value="c"> Only a reliever (no steroid)</label>
+<label class="tick"><input type="radio" name="track" value="d"> I'm not sure</label>
+</fieldset>
+
+<div id="ws-in-a" hidden>
+<label for="astrength"><strong>Strength on the label</strong></label>
+<select id="astrength"><option value="200">budesonide-formoterol 160/4.5 or 200/6</option><option value="100">budesonide-formoterol 80/4.5 or 100/6</option><option value="100">beclometasone-formoterol 100/6</option></select>
+<fieldset class="ticks"><legend>Regular puffs every day (not counting puffs for relief)</legend>
+<label class="tick"><input type="radio" name="apuffs" value="0"> none: only when needed</label>
+<label class="tick"><input type="radio" name="apuffs" value="1"> 1 a day</label>
+<label class="tick"><input type="radio" name="apuffs" value="2"> 2 a day (1 morning + 1 evening)</label>
+<label class="tick"><input type="radio" name="apuffs" value="4"> 4 a day (2 morning + 2 evening)</label>
+</fieldset></div>
+
+<div id="ws-in-b" hidden>
+<label for="bdrug"><strong>Steroid in your daily inhaler</strong></label>
+<select id="bdrug"><option value="budesonide">budesonide</option><option value="beclometasone">beclometasone (standard)</option><option value="beclometasone-extrafine">beclometasone (extrafine)</option><option value="ciclesonide">ciclesonide</option><option value="fluticasone-propionate">fluticasone propionate</option><option value="fluticasone-furoate">fluticasone furoate</option></select>
+<label for="bug"><strong>Total steroid per day, µg (mcg)</strong> = strength per puff × puffs per day</label>
+<input id="bug" inputmode="numeric" style="width:8rem">
+<fieldset class="ticks"><legend>Does the same inhaler also contain salmeterol, formoterol, vilanterol or indacaterol?</legend>
+<label class="tick"><input type="radio" name="blaba" value="yes"> Yes</label><label class="tick"><input type="radio" name="blaba" value="no"> No</label>
+</fieldset></div>
+
+<div class="result" aria-live="polite">
+<p class="ws-out" id="ws-a12" hidden><strong>Steps 1–2</strong> (Track 1): as-needed steroid + formoterol only.</p>
+<p class="ws-out" id="ws-a3" hidden><strong>Step 3</strong> (Track 1, MART): <span class="ws-daily"></span> µg steroid a day from regular puffs.</p>
+<p class="ws-out" id="ws-a4" hidden><strong>Step 4</strong> (Track 1, MART): <span class="ws-daily"></span> µg steroid a day from regular puffs.</p>
+<p class="ws-out" id="ws-bband" hidden>Your daily steroid dose is <span class="band" data-band="below" hidden>below the "low" range</span><span class="band" data-band="low" hidden><strong>low</strong></span><span class="band" data-band="medium" hidden><strong>medium</strong></span><span class="band" data-band="high" hidden><strong>high</strong></span> (GINA bands for adults).</p>
+<p class="ws-out" id="ws-b2" hidden><strong>Step 2</strong> (Track 2): daily low-dose steroid.</p>
+<p class="ws-out" id="ws-b3" hidden><strong>Step 3</strong> (Track 2): daily low-dose steroid + long-acting bronchodilator.</p>
+<p class="ws-out" id="ws-b4" hidden><strong>Step 4</strong> (Track 2): daily medium-dose steroid + long-acting bronchodilator.</p>
+<p class="ws-out" id="ws-b5" hidden><strong>Step 5 range</strong>: high-dose steroid is usually started by a specialist.</p>
+<p class="ws-out" id="ws-bmid" hidden>A medium dose of steroid alone doesn't match a standard GINA step. Ask your doctor about it.</p>
+<p class="ws-out err" id="ws-bbad" hidden>Check the dose. For fluticasone furoate, GINA lists only 100 µg (low) or 200 µg (high) a day.</p>
+<p class="ws-out" id="ws-c" hidden><strong>Not on the GINA ladder.</strong> Reliever-only treatment is no longer recommended for adults and adolescents. <a href="3-2-reliever-only.html">Why →</a> Talk to your doctor.</p>
+<p class="ws-out" id="ws-d" hidden>Check <a href="tool-med-check.html">what's in your inhaler</a> first, then come back.</p>
+</div>
+<p class="printonly sheetnote">Printed from "Asthma, step by step". For adults and adolescents 12+. A record for your doctor, not a diagnosis.</p>
+</section>
+
+<p class="noprint"><button type="button" onclick="window.print()">Print this sheet</button> Prints only the sheet. Nothing is saved; closing this page clears it.</p>
+<p class="safety">Don't change your treatment based on this. Use it to understand your prescription and to ask questions. Background: <a href="4-2-which-step.html">Which step am I on?</a></p>
+<details class="src"><summary>Sources</summary><ul><li><a href="https://ginasthma.org/2026-gina-summary-guide/">GINA 2026 Summary Guide</a>: Figures 5–7; Table 6 (ICS doses); Table 7 (AIR/MART doses) <span class="badge">international guideline</span></li></ul></details>
+<nav id="next"><a class="choice" href="toolbox.html">Back to the Toolbox</a></nav>
+</main>
+<script type="module" src="../js/book.js"></script>
+<script type="module" src="../js/tool-misc.js"></script>
+</body></html>

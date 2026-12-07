@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- INFO: Hindi translation by claude (translation agent), 2026-12-07, from site/en/map.html; needs review by a native Hindi speaker -->
+<!-- INFO: created by claude, 2026-12-07 ~14:00. -->
+<!-- INFO: edit claude 2026-12-07 ~17:05 (v2): added the phone "focus view" (#focuspick, #focus, #focusinfo); the full grid is hidden on narrow screens by CSS. -->
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>किताब का नक़्शा · अस्थमा, क़दम-दर-क़दम</title><link rel="stylesheet" href="../css/style.css"><script src="../js/theme.js"></script></head>
+<body>
+<div class="emergency"><div class="bar-inner">⚠ अभी साँस लेने में गंभीर तकलीफ़? <a href="6-1-emergency.html">क्या करें →</a></div></div>
+<div class="topbar"><div class="bar-inner"><nav><a href="index.html">विषय-सूची</a> › नक़्शा</nav><span class="lang"></span></div></div>
+<main class="mapmain">
+<div class="narrow">
+<h1>किताब का नक़्शा</h1>
+<p class="key wideonly"><strong>कैसे पढ़ें</strong>हर बॉक्स एक पेज है; कॉलम अध्याय हैं। लकीरें दिखाती हैं कि कौन-से पेज एक-दूसरे की ओर इशारा करते हैं। किसी बॉक्स पर पॉइंटर ले जाएँ या टैप करें ताकि उसके लिंक हाइलाइट हों; पेज खोलने के लिए उस पर क्लिक करें। टूटी लकीर वाले बॉक्स अभी लिखे नहीं गए हैं। पीले बॉक्स टूल हैं।</p>
+<div class="phoneonly">
+  <p class="key"><strong>कैसे पढ़ें</strong>बीच वाले पेज तक बाईं ओर के पेजों से लिंक आते हैं, और यह दाईं ओर के पेजों तक ले जाता है। किसी किनारे वाले बॉक्स पर जाने के लिए उसे टैप करें, या नीचे से कोई भी पेज चुनें।</p>
+  <select id="focuspick" aria-label="एक पेज चुनें"></select>
+  <svg id="focus" aria-label="चुने गए पेज में आने वाले और उससे बाहर जाने वाले लिंक"></svg>
+  <div id="focusinfo"></div>
+</div>
+</div>
+<div class="mapwrap wideonly"><svg id="map" aria-label="पेजों का नक़्शा और वे आपस में कैसे जुड़े हैं"></svg></div>
+<div class="narrow">
+<details><summary>यही नक़्शा सूची के रूप में</summary><ul id="maplist"></ul></details>
+<nav id="next"><a class="choice" href="index.html">विषय-सूची पर वापस</a></nav>
+</div>
+</main>
+<script type="module" src="../js/book.js"></script>
+<script type="module" src="../js/map.js"></script>
+</body></html>

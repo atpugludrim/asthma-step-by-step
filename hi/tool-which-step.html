@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- INFO: Hindi translation by claude (translation agent), 2026-12-07, from site/en/tool-which-step.html; needs review by a native Hindi speaker -->
+<!-- INFO: created by claude, 2026-12-07 ~18:10 -->
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>मैं इलाज के किस स्टेप पर हूँ? · अस्थमा, क़दम-दर-क़दम</title><link rel="stylesheet" href="../css/style.css"><script src="../js/theme.js"></script></head>
+<body data-page="tool:which-step">
+<div class="emergency"><div class="bar-inner">⚠ अभी साँस लेने में गंभीर तकलीफ़? <a href="6-1-emergency.html">क्या करें →</a></div></div>
+<div class="topbar"><div class="bar-inner"><nav id="crumbs"><a href="index.html">विषय-सूची</a> › <a href="toolbox.html">टूलबॉक्स</a></nav><span class="lang"></span></div></div>
+<main>
+<h1>मैं इलाज के किस स्टेप पर हूँ?</h1>
+<p class="key"><strong>यह क्या है</strong>अपना पर्चा (prescription) बताएँ; देखें कि यह GINA के किस स्टेप से मेल खाता है और आपकी रोज़ की स्टेरॉयड ख़ुराक कम, मध्यम या ज़्यादा मानी जाती है। यह आपके इलाज को बताता है, इस बात को नहीं कि आपका अस्थमा कितना गंभीर है।</p>
+
+<section class="sheet">
+<h2 class="printonly">मैं इलाज के किस स्टेप पर हूँ?</h2>
+<fieldset class="ticks"><legend>आपके अस्थमा का इलाज कैसे होता है?</legend>
+<label class="tick"><input type="radio" name="track" value="a"> स्टेरॉयड + <strong>formoterol</strong> वाला एक ही इनहेलर, राहत के लिए इस्तेमाल होता है (और शायद रोज़ भी)</label>
+<label class="tick"><input type="radio" name="track" value="b"> रोज़ का स्टेरॉयड इनहेलर, और साथ में एक अलग रिलीवर (reliever)</label>
+<label class="tick"><input type="radio" name="track" value="c"> सिर्फ़ एक रिलीवर (कोई स्टेरॉयड नहीं)</label>
+<label class="tick"><input type="radio" name="track" value="d"> मुझे पक्का नहीं पता</label>
+</fieldset>
+
+<div id="ws-in-a" hidden>
+<label for="astrength"><strong>लेबल पर ताक़त (strength)</strong></label>
+<select id="astrength"><option value="200">budesonide-formoterol 160/4.5 या 200/6</option><option value="100">budesonide-formoterol 80/4.5 या 100/6</option><option value="100">beclometasone-formoterol 100/6</option></select>
+<fieldset class="ticks"><legend>हर दिन के नियमित पफ़ (राहत के लिए लिए गए पफ़ नहीं गिनें)</legend>
+<label class="tick"><input type="radio" name="apuffs" value="0"> कोई नहीं: सिर्फ़ ज़रूरत पड़ने पर</label>
+<label class="tick"><input type="radio" name="apuffs" value="1"> दिन में 1</label>
+<label class="tick"><input type="radio" name="apuffs" value="2"> दिन में 2 (1 सुबह + 1 शाम)</label>
+<label class="tick"><input type="radio" name="apuffs" value="4"> दिन में 4 (2 सुबह + 2 शाम)</label>
+</fieldset></div>
+
+<div id="ws-in-b" hidden>
+<label for="bdrug"><strong>आपके रोज़ के इनहेलर में स्टेरॉयड</strong></label>
+<select id="bdrug"><option value="budesonide">budesonide</option><option value="beclometasone">beclometasone (standard)</option><option value="beclometasone-extrafine">beclometasone (extrafine)</option><option value="ciclesonide">ciclesonide</option><option value="fluticasone-propionate">fluticasone propionate</option><option value="fluticasone-furoate">fluticasone furoate</option></select>
+<label for="bug"><strong>एक दिन में कुल स्टेरॉयड, µg (mcg)</strong> = हर पफ़ की ताक़त × दिन में पफ़</label>
+<input id="bug" inputmode="numeric" style="width:8rem">
+<fieldset class="ticks"><legend>क्या उसी इनहेलर में salmeterol, formoterol, vilanterol या indacaterol भी है?</legend>
+<label class="tick"><input type="radio" name="blaba" value="yes"> हाँ</label><label class="tick"><input type="radio" name="blaba" value="no"> नहीं</label>
+</fieldset></div>
+
+<div class="result" aria-live="polite">
+<p class="ws-out" id="ws-a12" hidden><strong>स्टेप 1–2</strong> (Track 1): सिर्फ़ ज़रूरत पड़ने पर स्टेरॉयड + formoterol।</p>
+<p class="ws-out" id="ws-a3" hidden><strong>स्टेप 3</strong> (Track 1, MART): नियमित पफ़ से दिन में <span class="ws-daily"></span> µg स्टेरॉयड।</p>
+<p class="ws-out" id="ws-a4" hidden><strong>स्टेप 4</strong> (Track 1, MART): नियमित पफ़ से दिन में <span class="ws-daily"></span> µg स्टेरॉयड।</p>
+<p class="ws-out" id="ws-bband" hidden>आपकी रोज़ की स्टेरॉयड ख़ुराक <span class="band" data-band="below" hidden>"कम" दायरे से नीचे</span><span class="band" data-band="low" hidden><strong>कम</strong></span><span class="band" data-band="medium" hidden><strong>मध्यम</strong></span><span class="band" data-band="high" hidden><strong>ज़्यादा</strong></span> है (वयस्कों के लिए GINA के दायरे)।</p>
+<p class="ws-out" id="ws-b2" hidden><strong>स्टेप 2</strong> (Track 2): रोज़ कम ख़ुराक वाला स्टेरॉयड।</p>
+<p class="ws-out" id="ws-b3" hidden><strong>स्टेप 3</strong> (Track 2): रोज़ कम ख़ुराक वाला स्टेरॉयड + लंबे असर वाला ब्रोंकोडाइलेटर (bronchodilator)।</p>
+<p class="ws-out" id="ws-b4" hidden><strong>स्टेप 4</strong> (Track 2): रोज़ मध्यम ख़ुराक वाला स्टेरॉयड + लंबे असर वाला ब्रोंकोडाइलेटर।</p>
+<p class="ws-out" id="ws-b5" hidden><strong>स्टेप 5 का दायरा</strong>: ज़्यादा ख़ुराक वाला स्टेरॉयड आमतौर पर विशेषज्ञ (specialist) शुरू करते हैं।</p>
+<p class="ws-out" id="ws-bmid" hidden>अकेले मध्यम ख़ुराक वाला स्टेरॉयड GINA के किसी मानक स्टेप से मेल नहीं खाता। इसके बारे में अपने डॉक्टर से पूछें।</p>
+<p class="ws-out err" id="ws-bbad" hidden>ख़ुराक दोबारा देखें। fluticasone furoate के लिए GINA सिर्फ़ दिन में 100 µg (कम) या 200 µg (ज़्यादा) बताता है।</p>
+<p class="ws-out" id="ws-c" hidden><strong>GINA की सीढ़ी पर नहीं।</strong> वयस्कों और किशोरों के लिए सिर्फ़ रिलीवर वाले इलाज की अब सलाह नहीं दी जाती। <a href="3-2-reliever-only.html">क्यों →</a> अपने डॉक्टर से बात करें।</p>
+<p class="ws-out" id="ws-d" hidden>पहले देखें <a href="tool-med-check.html">आपके इनहेलर में क्या है</a>, फिर वापस आएँ।</p>
+</div>
+<p class="printonly sheetnote">"अस्थमा, क़दम-दर-क़दम" से प्रिंट किया गया। वयस्कों और 12+ साल के किशोरों के लिए। आपके डॉक्टर के लिए एक रिकॉर्ड, निदान (diagnosis) नहीं।</p>
+</section>
+
+<p class="noprint"><button type="button" onclick="window.print()">यह शीट प्रिंट करें</button> सिर्फ़ शीट प्रिंट होती है। कुछ भी सेव नहीं होता; यह पेज बंद करने पर सब मिट जाता है।</p>
+<p class="safety">इसके आधार पर अपना इलाज न बदलें। इसका इस्तेमाल अपना पर्चा समझने और सवाल पूछने के लिए करें। पृष्ठभूमि: <a href="4-2-which-step.html">मैं किस स्टेप पर हूँ?</a></p>
+<details class="src"><summary>स्रोत</summary><ul><li><a href="https://ginasthma.org/2026-gina-summary-guide/">GINA 2026 Summary Guide</a>: Figures 5–7; Table 6 (ICS ख़ुराकें); Table 7 (AIR/MART ख़ुराकें) <span class="badge">अंतरराष्ट्रीय दिशानिर्देश</span></li></ul></details>
+<nav id="next"><a class="choice" href="toolbox.html">टूलबॉक्स पर वापस</a></nav>
+</main>
+<script type="module" src="../js/book.js"></script>
+<script type="module" src="../js/tool-misc.js"></script>
+</body></html>

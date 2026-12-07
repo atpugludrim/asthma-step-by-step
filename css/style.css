@@ -1,0 +1,157 @@
+/* INFO: created by claude, 2026-12-07. Mobile-first, light/dark, print-friendly. */
+:root {
+  --bg: #fbfaf7; --fg: #1d1d1b; --muted: #66645e; --line: #dcd8cf;
+  --accent: #1f5f8b; --accent-bg: #e8f0f6; --warn: #8a1c12; --warn-bg: #fbe9e6;
+  --key-bg: #fff6d9; --key-line: #e0b93a;
+}
+/* INFO: start edit, claude, 2026-12-07 ~13:30 — dark theme via button (data-theme) or system setting */
+/* INFO: edit claude 2026-12-07 ~19:20: removed automatic dark mode from system setting; light is default */
+:root[data-theme="dark"] {
+  --bg: #161615; --fg: #e9e7e2; --muted: #a5a29a; --line: #3a3935;
+  --accent: #8cc3ea; --accent-bg: #1d2a33; --warn: #ffb4a8; --warn-bg: #3a1b17;
+  --key-bg: #2d2712; --key-line: #9b7f22;
+}
+.themebtn { padding: .1rem .55rem; font-size: .8rem; background: transparent; color: var(--fg); border: 1px solid var(--line); }
+/* "Where next" choices with a kind label and teaser line */
+.choice .kind { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.choice .t { display: block; font-weight: 600; }
+.choice .teaser { display: block; font-size: .88rem; color: var(--fg); margin-top: .15rem; }
+.choice.soon { background: transparent; border-style: dashed; color: var(--muted); }
+.choice.soon .teaser { color: var(--muted); }
+/* in-body teaser: "there's more on another page" */
+.more { border: 1px dashed var(--accent); border-radius: 6px; padding: .55rem .8rem; margin: 1rem 0; }
+.more a { font-weight: 600; }
+/* concept map */
+.mapwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.mapwrap svg { max-width: none; display: block; }
+.node rect { fill: var(--accent-bg); stroke: var(--accent); }
+.node.draft rect { fill: var(--bg); stroke: var(--line); stroke-dasharray: 4 3; }
+.node.tool rect { fill: var(--key-bg); stroke: var(--key-line); }
+.node.here rect { stroke-width: 3; }
+.node text { fill: var(--fg); font-size: 11px; }
+.node.draft text { fill: var(--muted); }
+.edge { fill: none; stroke: var(--muted); stroke-opacity: .45; }
+.edge.tool { stroke-dasharray: 3 3; }
+.edge { stroke-linejoin: round; } .edgeend { fill: var(--muted); opacity: .6; } /* INFO: edit claude 2026-12-07 ~14:25 */
+.edge.hi { stroke: var(--accent); stroke-opacity: 1; stroke-width: 2; }
+.colhead { fill: var(--muted); font-size: 12px; font-weight: 600; }
+/* INFO: end edit, claude, 2026-12-07 ~13:30 */
+* { box-sizing: border-box; }
+html { font-size: 106.25%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+a { color: var(--accent); }
+main, .bar-inner { max-width: 40rem; margin: 0 auto; padding: 0 16px; }
+main { padding-bottom: 3rem; }
+
+/* emergency strip on every page */
+.emergency { background: var(--warn-bg); color: var(--warn); border-bottom: 1px solid var(--line); font-size: .92rem; }
+.emergency .bar-inner { padding: .45rem 16px; }
+.emergency a { color: var(--warn); font-weight: 600; }
+
+/* top bar: breadcrumb + language */
+.topbar { border-bottom: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+.topbar .bar-inner { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 16px; flex-wrap: wrap; }
+.pos { color: var(--muted); font-size: .85em; margin-left: .6em; white-space: nowrap; }
+.lang .soon { opacity: .55; }
+
+h1 { font-size: 1.55rem; line-height: 1.25; margin: 1.4rem 0 .2rem; }
+h2 { font-size: 1.12rem; margin: 1.6rem 0 .4rem; }
+.meta { color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
+
+/* the one-sentence takeaway */
+.key { background: var(--key-bg); border-left: 4px solid var(--key-line); padding: .7rem .9rem; border-radius: 4px; margin: 0 0 1.2rem; }
+.key strong:first-child { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+/* visible safety note — never collapsed */
+.safety { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: .6rem .9rem; border-radius: 4px; margin: 1rem 0; }
+
+details { border: 1px solid var(--line); border-radius: 6px; padding: .4rem .8rem; margin: .7rem 0; }
+details > summary { cursor: pointer; font-weight: 600; }
+details[open] > summary { margin-bottom: .4rem; }
+.src li { font-size: .9rem; }
+.badge { font-size: .72rem; border: 1px solid var(--line); border-radius: 3px; padding: 0 .3em; color: var(--muted); }
+
+/* where next */
+#next { margin-top: 2rem; border-top: 1px solid var(--line); }
+.choice { display: block; padding: .7rem .9rem; margin: .5rem 0; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; background: var(--accent-bg); }
+.choice:hover, .choice:focus { outline: 2px solid var(--accent); }
+
+/* contents page */
+.doors .choice { font-weight: 600; }
+#toc details { padding: .6rem .8rem; }
+#toc ol { list-style: none; padding-left: 1.6rem; margin: .3rem 0; }
+#toc li { padding: .2rem 0; }
+.chn { display: inline-block; width: 1.5rem; color: var(--muted); }
+.draft { color: var(--muted); }
+
+/* figures and formulas */
+figure { margin: 1rem 0; text-align: center; }
+figcaption { font-size: .85rem; color: var(--muted); }
+svg { max-width: 100%; height: auto; }
+figure svg { max-width: 28rem; } /* INFO: edit claude 2026-12-07 ~14:05: cap chart size on wide screens */
+.formula { font-family: ui-monospace, monospace; background: var(--accent-bg); padding: .5rem .7rem; border-radius: 4px; overflow-x: auto; }
+
+/* tools */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border: 1px solid var(--line); padding: .25rem .35rem; text-align: left; vertical-align: middle; }
+th { background: var(--accent-bg); font-weight: 600; }
+td input { width: 100%; min-width: 3.6rem; font: inherit; padding: .2rem; border: 1px solid var(--line); background: transparent; color: inherit; }
+td input[type=checkbox] { width: auto; min-width: 0; }
+td.calc { font-family: ui-monospace, monospace; white-space: nowrap; }
+.result { border: 2px solid var(--accent); border-radius: 6px; padding: .7rem .9rem; margin: 1rem 0; }
+.result .big { font-size: 1.3rem; font-weight: 700; }
+.inputs label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+.inputs input { font: inherit; padding: .35rem; width: 10rem; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: inherit; }
+button { font: inherit; padding: .55rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; }
+.err { color: var(--warn); }
+
+/* INFO: start edit, claude, 2026-12-07 ~13:45 — tool pages print only their sheet */
+.printonly { display: none; }
+.sheetnote { font-size: .85rem; }
+@media print {
+  .printonly { display: revert; }
+  main:has(.sheet) > :not(.sheet) { display: none !important; }
+  .sheet .result details { border: none; padding: 0; }
+  .sheet .inputs input { width: 100%; border: none; border-bottom: 1px solid #999; border-radius: 0; }
+/* INFO: end edit, claude, 2026-12-07 ~13:45 */
+  .emergency, .topbar, #next, button, .noprint { display: none !important; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .key, .safety, .result, th { background: none !important; }
+  td input { border: none; border-bottom: 1px solid #999; }
+  a { color: #000; }
+}
+
+/* INFO: start edit, claude, 2026-12-07 ~16:30 — evidence chips (chapter 5) */
+.chip { display: inline-block; padding: .05rem .45rem; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; border: 1px solid var(--line); }
+.chip.ev3 { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.chip.ev2 { background: var(--accent-bg); color: var(--fg); border-color: var(--accent); }
+.chip.ev1 { background: var(--key-bg); color: var(--fg); border-color: var(--key-line); }
+.chip.ev0 { background: transparent; color: var(--muted); border-style: dashed; }
+/* INFO: end edit, claude, 2026-12-07 ~16:30 */
+/* INFO: start edit, claude, 2026-12-07 ~17:05 — map page: full grid on wide screens, focus view on phones */
+main.mapmain { max-width: none; padding: 0; }
+.mapmain .narrow { max-width: 40rem; margin: 0 auto; padding: 0 16px; }
+.phoneonly { display: none; }
+#focuspick { width: 100%; font: inherit; padding: .4rem; margin: .4rem 0 .8rem; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; }
+#focus { width: 100%; height: auto; display: block; }
+@media (max-width: 700px) {
+  .wideonly { display: none !important; }
+  .phoneonly { display: block; }
+}
+/* INFO: end edit, claude, 2026-12-07 ~17:05 */
+
+/* INFO: start edit, claude, 2026-12-07 ~18:15 — small tools: tick lists */
+fieldset.ticks { border: 1px solid var(--line); border-radius: 6px; margin: .8rem 0; padding: .4rem .8rem .6rem; }
+fieldset.ticks legend { font-weight: 600; padding: 0 .3rem; }
+label.tick { display: block; padding: .25rem 0; }
+fieldset.tier3 { border-color: var(--warn); } fieldset.tier2 { border-color: var(--key-line); }
+select { font: inherit; padding: .3rem; max-width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; margin: .2rem 0 .6rem; }
+[hidden] { display: none !important; }
+/* INFO: end edit, claude, 2026-12-07 ~18:15 */
+
+/* INFO: start edit, claude, 2026-12-07 ~19:20 — "read in Hindi" banner */
+.hibanner { background: var(--key-bg); border-bottom: 1px solid var(--key-line); font-size: .95rem; }
+.hibanner .bar-inner { display: flex; gap: .8rem; align-items: center; justify-content: space-between; padding: .45rem 16px; }
+.hibanner button { padding: .1rem .5rem; font-size: .8rem; background: transparent; color: var(--fg); border: 1px solid var(--line); }
+@media print { .hibanner { display: none !important; } }
+/* INFO: end edit, claude, 2026-12-07 ~19:20 */
